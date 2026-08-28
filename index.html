@@ -179,6 +179,42 @@
 
   .coast-svg-wrap { position: relative; }
   .coast-svg-wrap svg { width: 100%; height: auto; display: block; }
+
+  .coast-mobile-list { display: none; }
+  @media (max-width: 640px) {
+    .coast-svg-wrap { display: none; }
+    .coast-mobile-list { display: block; position: relative; }
+    .coast-mobile-list::before {
+      content: '';
+      position: absolute; left: 12px; top: 24px; bottom: 24px;
+      border-left: 2px dashed rgba(242,239,230,0.28);
+    }
+    .mobile-spot-row {
+      position: relative; z-index: 1;
+      display: flex; align-items: center; gap: 0.9rem;
+      width: 100%; min-height: 48px; padding: 0.85rem 0;
+      background: none; border: none; text-align: left;
+      color: var(--foam); font-family: inherit;
+      cursor: pointer;
+    }
+    .mobile-spot-rail {
+      width: 24px; flex-shrink: 0;
+      display: flex; justify-content: center;
+    }
+    .mobile-spot-dot {
+      width: 14px; height: 14px; border-radius: 50%;
+      background: var(--sunset); border: 3px solid var(--sea-deep);
+    }
+    .mobile-spot.active .mobile-spot-dot { background: var(--azure); }
+    .mobile-spot-name { font-family: 'Fraunces', serif; font-size: 1.05rem; flex: 1; }
+    .mobile-spot-panel {
+      max-height: 0; overflow: hidden;
+      padding-left: 2.4rem;
+      transition: max-height 0.25s ease;
+    }
+    .mobile-spot.active .mobile-spot-panel { max-height: 600px; padding-bottom: 1.1rem; }
+    .mobile-spot-panel .desc { margin-bottom: 1rem; }
+  }
   .coast-path {
     fill: none; stroke: rgba(242,239,230,0.28); stroke-width: 2;
     stroke-dasharray: 6 6;
@@ -208,15 +244,17 @@
     gap: 2rem;
   }
   @media (max-width: 720px) { .spot-card { grid-template-columns: 1fr; } }
+  @media (max-width: 640px) { .spot-card { display: none; } }
   .spot-card h3 { font-size: 1.5rem; margin-bottom: 0.6rem; }
-  .spot-card .level-badge {
+  .level-badge {
     display: inline-block; padding: 0.25rem 0.7rem; border-radius: 999px;
-    font-size: 0.72rem; margin-bottom: 1rem;
+    font-size: 0.72rem; flex-shrink: 0;
   }
+  .spot-card .level-badge { margin-bottom: 1rem; }
   .level-1 { background: rgba(62,147,168,0.25); color: #9fd6e6; }
   .level-2 { background: rgba(232,86,45,0.22); color: #f3a68d; }
   .level-3 { background: rgba(242,239,230,0.15); color: var(--foam); }
-  .spot-card p.desc { color: rgba(242,239,230,0.78); font-size: 0.98rem; }
+  .desc { color: rgba(242,239,230,0.78); font-size: 0.98rem; }
   .data-grid {
     display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem 1.5rem;
     align-content: start;
@@ -371,6 +409,8 @@
         </g>
       </svg>
     </div>
+
+    <div class="coast-mobile-list" id="coastMobileList"></div>
 
     <div class="spot-card" id="spotCard">
       <!-- populated by JS -->
@@ -536,6 +576,52 @@
   });
 
   renderSpot(0);
+
+  // ---------- Mobile accordion list (< 640px) ----------
+  const mobileList = document.getElementById('coastMobileList');
+
+  spots.forEach((s, i) => {
+    const item = document.createElement('div');
+    item.className = 'mobile-spot';
+
+    const row = document.createElement('button');
+    row.type = 'button';
+    row.className = 'mobile-spot-row';
+    row.setAttribute('aria-expanded', 'false');
+    row.innerHTML = `
+      <span class="mobile-spot-rail"><span class="mobile-spot-dot"></span></span>
+      <span class="mobile-spot-name">${s.name}</span>
+      <span class="level-badge ${s.levelClass}">${s.level}</span>
+    `;
+
+    const panel = document.createElement('div');
+    panel.className = 'mobile-spot-panel';
+    panel.innerHTML = `
+      <p class="desc">${s.desc}</p>
+      <div class="data-grid">
+        <div><span class="mono">Altezza onda</span><strong>${s.wave}</strong></div>
+        <div><span class="mono">Vento ideale</span><strong>${s.wind}</strong></div>
+        <div><span class="mono">Stagione</span><strong>${s.season}</strong></div>
+        <div><span class="mono">Come arrivare</span><strong>${s.access}</strong></div>
+      </div>
+    `;
+
+    row.addEventListener('click', () => {
+      const wasActive = item.classList.contains('active');
+      mobileList.querySelectorAll('.mobile-spot.active').forEach(el => {
+        el.classList.remove('active');
+        el.querySelector('.mobile-spot-row').setAttribute('aria-expanded', 'false');
+      });
+      if (!wasActive) {
+        item.classList.add('active');
+        row.setAttribute('aria-expanded', 'true');
+      }
+    });
+
+    item.appendChild(row);
+    item.appendChild(panel);
+    mobileList.appendChild(item);
+  });
 </script>
 
 </body>
