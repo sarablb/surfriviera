@@ -84,7 +84,9 @@
 
   /* ---------- HERO ---------- */
   .hero {
-    background: radial-gradient(circle at 15% 20%, var(--sea-deep-2), var(--sea-deep) 60%);
+    background:
+      linear-gradient(to bottom, rgba(10,46,54,0.82), rgba(10,46,54,0.92)),
+      url('images/evert-van-duijn-J6Z9IifdDD0-unsplash.jpg') center/cover no-repeat;
     color: var(--foam);
     padding: 6rem 1.5rem 5rem;
     position: relative;
@@ -93,7 +95,7 @@
   .hero::after {
     content: '';
     position: absolute; inset: auto 0 0 0; height: 40%;
-    background: linear-gradient(to top, rgba(0,0,0,0.18), transparent);
+    background: linear-gradient(to top, rgba(0,0,0,0.28), transparent);
     pointer-events: none;
   }
   .hero-inner { max-width: 1180px; margin: 0 auto; position: relative; }
@@ -139,9 +141,11 @@
 
   /* ---------- MANIFESTO ---------- */
   .manifesto {
-    max-width: 780px; margin: 0 auto; padding: 6rem 1.5rem 5rem;
-    text-align: left;
+    max-width: 1100px; margin: 0 auto; padding: 6rem 1.5rem 5rem;
+    display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 3rem;
+    align-items: center;
   }
+  .manifesto-text { text-align: left; }
   .manifesto .eyebrow.mono { color: var(--stone); }
   .manifesto .eyebrow.mono::before { background: var(--stone); }
   .manifesto h2 {
@@ -151,6 +155,14 @@
   }
   .manifesto p { font-size: 1.08rem; color: #3a3530; max-width: 62ch; }
   .manifesto p + p { margin-top: 1rem; }
+  .manifesto-media {
+    border-radius: 16px; overflow: hidden; aspect-ratio: 3/4;
+  }
+  .manifesto-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  @media (max-width: 800px) {
+    .manifesto { grid-template-columns: 1fr; }
+    .manifesto-media { order: -1; aspect-ratio: 16/10; }
+  }
 
   /* ---------- COASTLINE (signature element) ---------- */
   .coast-section {
@@ -250,10 +262,15 @@
 
   /* ---------- FOOTER CTA ---------- */
   .final-cta {
-    background: var(--foam); padding: 6rem 1.5rem; text-align: center;
+    background:
+      linear-gradient(to bottom, rgba(10,46,54,0.78), rgba(10,46,54,0.88)),
+      url('images/austin-neill-uHD0uyp79Dg-unsplash.jpg') center/cover no-repeat;
+    color: var(--foam);
+    padding: 6rem 1.5rem; text-align: center;
   }
   .final-cta h2 {
     font-size: clamp(1.8rem, 4vw, 2.8rem); max-width: 16ch; margin: 0 auto 1.8rem;
+    color: var(--foam);
   }
   footer {
     background: var(--sea-deep); color: rgba(242,239,230,0.6);
@@ -300,10 +317,15 @@
 </section>
 
 <section class="manifesto" id="manifesto">
-  <div class="eyebrow mono">Perché qui</div>
-  <h2>La Liguria non è la California. Ed è proprio per questo che vale la pena provarci.</h2>
-  <p>Chi cerca dati tecnici, previsioni e webcam sugli spot va già su Surfline. Qui invece parliamo a chi il surf non l'ha mai provato: chi guarda il mare ligure d'inverno, vede le onde infrangersi sugli scogli, e si chiede se davvero qualcuno ci vada a fare surf.</p>
-  <p>La risposta è sì. C'è una piccola comunità che cresce ogni anno, spot raggiungibili in treno da Genova o Milano, e scuole pensate apposta per chi parte da zero. Questa guida è il primo passo: non per diventare surfisti esperti domani, ma per scoprire che è possibile iniziare da qui.</p>
+  <div class="manifesto-text">
+    <div class="eyebrow mono">Perché qui</div>
+    <h2>La Liguria non è la California. Ed è proprio per questo che vale la pena provarci.</h2>
+    <p>Chi cerca dati tecnici, previsioni e webcam sugli spot va già su Surfline. Qui invece parliamo a chi il surf non l'ha mai provato: chi guarda il mare ligure d'inverno, vede le onde infrangersi sugli scogli, e si chiede se davvero qualcuno ci vada a fare surf.</p>
+    <p>La risposta è sì. C'è una piccola comunità che cresce ogni anno, spot raggiungibili in treno da Genova o Milano, e scuole pensate apposta per chi parte da zero. Questa guida è il primo passo: non per diventare surfisti esperti domani, ma per scoprire che è possibile iniziare da qui.</p>
+  </div>
+  <div class="manifesto-media">
+    <img src="images/surfvarazze1.png" alt="Surfista con la tavola sotto braccio sulla spiaggia di Varazze" loading="lazy">
+  </div>
 </section>
 
 <section class="coast-section" id="spot">
