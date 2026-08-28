@@ -68,6 +68,9 @@
     font-size: 1.25rem;
     font-weight: 700;
     letter-spacing: -0.01em;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
   }
   .logo span { color: var(--sunset); }
   nav ul { list-style: none; display: flex; gap: 2rem; }
@@ -262,7 +265,13 @@
 
 <header>
   <div class="nav-inner">
-    <div class="logo">Surf<span>Riviera</span></div>
+    <div class="logo">
+      <svg width="22" height="22" viewBox="0 0 26 26" fill="none" style="flex-shrink:0">
+        <path d="M13 3C16.5 3 19 12 15.5 21C14.5 23 11.5 23 10.5 21C7 12 9.5 3 13 3Z" stroke="#E8562F" stroke-width="1.6"/>
+        <path d="M8 15C10 16 16 16 18 15" stroke="#E8562F" stroke-width="1" opacity="0.5"/>
+      </svg>
+      Surf<span>Riviera</span>
+    </div>
     <nav>
       <ul>
         <li><a href="#spot">Gli spot</a></li>
@@ -345,33 +354,33 @@
   <div class="school-grid">
     <div class="school-card">
       <span class="mono">Levanto</span>
-      <h3>Levanto Surf Point</h3>
+      <h3>Brothers Surf Club</h3>
       <p>Corsi settimanali per principianti, attrezzatura inclusa. Spiaggia riparata, ideale per le prime cadute.</p>
-      <a class="link" href="#">Scopri i corsi →</a>
+      <a class="link" href="https://brothersurf.com/" target="_blank" rel="noopener noreferrer">Scopri i corsi →</a>
     </div>
     <div class="school-card">
       <span class="mono">Varazze</span>
       <h3>Onda su Onda</h3>
       <p>Scuola storica della Riviera di Ponente, lezioni singole e pacchetti stagionali per adulti e ragazzi.</p>
-      <a class="link" href="#">Scopri i corsi →</a>
-    </div>
-    <div class="school-card">
-      <span class="mono">Finale Ligure</span>
-      <h3>Finale Surf Club</h3>
-      <p>Gruppo attivo tutto l'anno, uscite guidate agli spot vicini per chi ha già preso confidenza con la tavola.</p>
-      <a class="link" href="#">Scopri i corsi →</a>
+      <a class="link" href="https://www.facebook.com/p/Surf-School-Liguria-Scuola-Surf-da-onda-100060809148273/" target="_blank" rel="noopener noreferrer">Scopri i corsi →</a>
     </div>
     <div class="school-card">
       <span class="mono">Andora</span>
-      <h3>Capo Mele Surf School</h3>
+      <h3>Cinghiale Marino</h3>
       <p>Corsi intensivi weekend, pensati per chi viene da fuori regione e ha solo due giorni per iniziare.</p>
-      <a class="link" href="#">Scopri i corsi →</a>
+      <a class="link" href="https://www.cinghialemarino.it/" target="_blank" rel="noopener noreferrer">Scopri i corsi →</a>
     </div>
     <div class="school-card">
       <span class="mono">Loano</span>
-      <h3>Riviera Surf Lab</h3>
+      <h3>SurfLiguria</h3>
       <p>Focus su bambini e famiglie, con lezioni introduttive pensate per far provare il surf in sicurezza.</p>
-      <a class="link" href="#">Scopri i corsi →</a>
+      <a class="link" href="https://www.surfliguria.com/" target="_blank" rel="noopener noreferrer">Scopri i corsi →</a>
+    </div>
+    <div class="school-card">
+      <span class="mono">Recco</span>
+      <h3>Blackwave Surf School</h3>
+      <p>La scuola di surf più grande d'Italia, con oltre 5.000 associati. Corsi per ogni livello, dai principianti agli agonisti.</p>
+      <a class="link" href="https://blackwave.it/" target="_blank" rel="noopener noreferrer">Scopri i corsi →</a>
     </div>
   </div>
 </section>
