@@ -285,7 +285,7 @@
 <section class="hero">
   <div class="hero-inner">
     <div class="eyebrow mono">Guida al surf in Liguria</div>
-    <h1>Il mare che non sapevi <em>si potesse surfare</em>.</h1>
+    <h1>Il mare che non pensavi <em>si potesse surfare</em>.</h1>
     <p class="lede">Tra Cinque Terre e Riviera di Ponente, la Liguria nasconde onde vere e una manciata di scuole pronte a farti entrare in acqua per la prima volta. Non serve essere esperti. Serve solo iniziare.</p>
     <div class="cta-row">
       <a href="#spot" class="btn btn-primary">Scopri gli spot →</a>
@@ -315,29 +315,33 @@
     <div class="coast-svg-wrap">
       <svg viewBox="0 0 1180 220" preserveAspectRatio="none" role="img" aria-label="Mappa stilizzata della costa ligure con gli spot di surf">
         <path class="coast-path" d="M20,180 C120,40 220,220 340,90 C420,10 480,150 580,100 C680,55 740,190 860,80 C940,15 1000,140 1160,60" />
-        <g class="pin" data-spot="0" tabindex="0" role="button" aria-label="Spot Capo Mele, Andora">
-          <circle class="dot" cx="60" cy="150" r="9"></circle>
-          <text x="60" y="130" text-anchor="middle">Capo Mele</text>
+        <g class="pin" data-spot="0" tabindex="0" role="button" aria-label="Spot Andora">
+          <circle class="dot" cx="60" cy="155" r="9"></circle>
+          <text x="60" y="135" text-anchor="middle">Andora</text>
         </g>
         <g class="pin" data-spot="1" tabindex="0" role="button" aria-label="Spot Loano">
-          <circle class="dot" cx="300" cy="110" r="9"></circle>
-          <text x="300" y="90" text-anchor="middle">Loano</text>
+          <circle class="dot" cx="237" cy="100" r="9"></circle>
+          <text x="237" y="120" text-anchor="middle">Loano</text>
         </g>
         <g class="pin" data-spot="2" tabindex="0" role="button" aria-label="Spot Finale Ligure">
-          <circle class="dot" cx="520" cy="118" r="9"></circle>
-          <text x="520" y="98" text-anchor="middle">Finale Ligure</text>
+          <circle class="dot" cx="413" cy="130" r="9"></circle>
+          <text x="413" y="110" text-anchor="middle">Finale Ligure</text>
         </g>
         <g class="pin" data-spot="3" tabindex="0" role="button" aria-label="Spot Varazze">
-          <circle class="dot" cx="700" cy="145" r="9"></circle>
-          <text x="700" y="165" text-anchor="middle">Varazze</text>
+          <circle class="dot" cx="590" cy="155" r="9"></circle>
+          <text x="590" y="175" text-anchor="middle">Varazze</text>
         </g>
         <g class="pin" data-spot="4" tabindex="0" role="button" aria-label="Spot Bogliasco">
-          <circle class="dot" cx="900" cy="100" r="9"></circle>
-          <text x="900" y="80" text-anchor="middle">Bogliasco</text>
+          <circle class="dot" cx="767" cy="95" r="9"></circle>
+          <text x="767" y="75" text-anchor="middle">Bogliasco</text>
         </g>
-        <g class="pin" data-spot="5" tabindex="0" role="button" aria-label="Spot Levanto">
-          <circle class="dot" cx="1100" cy="80" r="9"></circle>
-          <text x="1100" y="60" text-anchor="middle">Levanto</text>
+        <g class="pin" data-spot="5" tabindex="0" role="button" aria-label="Spot Recco">
+          <circle class="dot" cx="943" cy="130" r="9"></circle>
+          <text x="943" y="150" text-anchor="middle">Recco</text>
+        </g>
+        <g class="pin" data-spot="6" tabindex="0" role="button" aria-label="Spot Levanto">
+          <circle class="dot" cx="1120" cy="75" r="9"></circle>
+          <text x="1120" y="55" text-anchor="middle">Levanto</text>
         </g>
       </svg>
     </div>
@@ -404,10 +408,10 @@
 <script>
   const spots = [
     {
-      name: "Capo Mele",
+      name: "Andora",
       level: "Esperto",
       levelClass: "level-3",
-      desc: "Il punto più esposto della costa, apprezzato dai surfisti più esperti nelle mareggiate invernali importanti.",
+      desc: "Il punto più esposto della costa, apprezzato dai surfisti più esperti nelle mareggiate invernali importanti. Il reef di Capo Mele, appena fuori dal paese, è il tratto più tecnico.",
       wave: "1.5–2.5 m",
       wind: "Libeccio forte",
       season: "Dic – Feb",
@@ -452,6 +456,16 @@
       wind: "Scirocco",
       season: "Nov – Mar",
       access: "15 min da Genova centro"
+    },
+    {
+      name: "Recco",
+      level: "Principiante",
+      levelClass: "level-1",
+      desc: "Onde piccole e costanti, fondale che genera break gestibili anche per chi inizia. Sede della scuola di surf più grande d'Italia.",
+      wave: "0.4–1 m",
+      wind: "Libeccio / Scirocco",
+      season: "Nov – Mar",
+      access: "Treno da Genova (20 min)"
     },
     {
       name: "Levanto",
