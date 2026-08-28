@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Surf Riviera — Il surf che non ti aspetti</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Work+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --sea-deep: #0A2E36;
+    --sea-deep-2: #0E3D47;
+    --foam: #F2EFE6;
+    --stone: #4A4038;
+    --sunset: #E8562F;
+    --azure: #3E93A8;
+    --ink: #16201F;
+    --line: rgba(242,239,230,0.16);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Work Sans', sans-serif;
+    background: var(--foam);
+    color: var(--ink);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, .display {
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+  .mono {
+    font-family: 'IBM Plex Mono', monospace;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+  }
+  a { color: inherit; }
+  img { max-width: 100%; display: block; }
+
+  /* focus visibility */
+  a:focus-visible, button:focus-visible {
+    outline: 2px solid var(--sunset);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  }
+
+  /* ---------- NAV ---------- */
+  header {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(10,46,54,0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-inner {
+    max-width: 1180px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.1rem 1.5rem;
+    color: var(--foam);
+  }
+  .logo {
+    font-family: 'Fraunces', serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .logo span { color: var(--sunset); }
+  nav ul { list-style: none; display: flex; gap: 2rem; }
+  nav a {
+    text-decoration: none; font-size: 0.92rem; font-weight: 500;
+    color: rgba(242,239,230,0.85);
+    transition: color 0.15s;
+  }
+  nav a:hover { color: var(--foam); }
+  @media (max-width: 720px) { nav ul { display: none; } }
+
+  /* ---------- HERO ---------- */
+  .hero {
+    background: radial-gradient(circle at 15% 20%, var(--sea-deep-2), var(--sea-deep) 60%);
+    color: var(--foam);
+    padding: 6rem 1.5rem 5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::after {
+    content: '';
+    position: absolute; inset: auto 0 0 0; height: 40%;
+    background: linear-gradient(to top, rgba(0,0,0,0.18), transparent);
+    pointer-events: none;
+  }
+  .hero-inner { max-width: 1180px; margin: 0 auto; position: relative; }
+  .eyebrow.mono {
+    font-size: 0.78rem; color: var(--sunset);
+    display: inline-flex; align-items: center; gap: 0.6rem; margin-bottom: 1.6rem;
+  }
+  .eyebrow.mono::before {
+    content: ''; width: 22px; height: 1px; background: var(--sunset);
+  }
+  .hero h1 {
+    font-size: clamp(2.4rem, 6vw, 4.4rem);
+    line-height: 1.02;
+    max-width: 13ch;
+    margin-bottom: 1.6rem;
+  }
+  .hero h1 em { font-style: italic; color: var(--azure); }
+  .hero p.lede {
+    font-size: 1.15rem; max-width: 46ch; color: rgba(242,239,230,0.82);
+    margin-bottom: 2.4rem;
+  }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    padding: 0.85rem 1.6rem; border-radius: 999px;
+    font-weight: 600; font-size: 0.95rem;
+    text-decoration: none; border: 1px solid transparent;
+    transition: transform 0.15s ease, background 0.15s ease;
+    cursor: pointer;
+  }
+  .btn-primary { background: var(--sunset); color: var(--foam); }
+  .btn-primary:hover { transform: translateY(-1px); background: #d84c26; }
+  .btn-ghost { border-color: rgba(242,239,230,0.35); color: var(--foam); background: transparent; }
+  .btn-ghost:hover { border-color: var(--foam); }
+
+  .hero-stats {
+    display: flex; gap: 2.4rem; margin-top: 3.5rem;
+    padding-top: 2rem; border-top: 1px solid var(--line);
+    flex-wrap: wrap;
+  }
+  .stat .mono { font-size: 0.72rem; color: rgba(242,239,230,0.55); display: block; margin-bottom: 0.3rem; }
+  .stat strong { font-family: 'Fraunces', serif; font-size: 1.5rem; }
+
+  /* ---------- MANIFESTO ---------- */
+  .manifesto {
+    max-width: 780px; margin: 0 auto; padding: 6rem 1.5rem 5rem;
+    text-align: left;
+  }
+  .manifesto .eyebrow.mono { color: var(--stone); }
+  .manifesto .eyebrow.mono::before { background: var(--stone); }
+  .manifesto h2 {
+    font-size: clamp(1.7rem, 3.4vw, 2.3rem);
+    margin-bottom: 1.4rem;
+    max-width: 20ch;
+  }
+  .manifesto p { font-size: 1.08rem; color: #3a3530; max-width: 62ch; }
+  .manifesto p + p { margin-top: 1rem; }
+
+  /* ---------- COASTLINE (signature element) ---------- */
+  .coast-section {
+    background: var(--sea-deep);
+    color: var(--foam);
+    padding: 5rem 1.5rem 6rem;
+  }
+  .coast-head { max-width: 1180px; margin: 0 auto 3rem; }
+  .coast-head .eyebrow.mono { color: var(--azure); }
+  .coast-head .eyebrow.mono::before { background: var(--azure); }
+  .coast-head h2 { font-size: clamp(1.7rem, 3.4vw, 2.3rem); max-width: 20ch; }
+  .coast-wrap { max-width: 1180px; margin: 0 auto; position: relative; }
+
+  .coast-svg-wrap { position: relative; }
+  .coast-svg-wrap svg { width: 100%; height: auto; display: block; }
+  .coast-path {
+    fill: none; stroke: rgba(242,239,230,0.28); stroke-width: 2;
+    stroke-dasharray: 6 6;
+  }
+  .pin {
+    cursor: pointer;
+    transform-box: fill-box;
+    transform-origin: center;
+    transition: transform 0.15s ease;
+  }
+  .pin:hover, .pin.active { transform: scale(1.18); }
+  .pin circle.dot { fill: var(--sunset); stroke: var(--sea-deep); stroke-width: 3; }
+  .pin.active circle.dot { fill: var(--azure); }
+  .pin text {
+    font-family: 'IBM Plex Mono', monospace; font-size: 11px;
+    fill: rgba(242,239,230,0.75); text-transform: uppercase; letter-spacing: 0.03em;
+  }
+
+  .spot-card {
+    margin-top: 2.5rem;
+    background: var(--sea-deep-2);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 2rem;
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 2rem;
+  }
+  @media (max-width: 720px) { .spot-card { grid-template-columns: 1fr; } }
+  .spot-card h3 { font-size: 1.5rem; margin-bottom: 0.6rem; }
+  .spot-card .level-badge {
+    display: inline-block; padding: 0.25rem 0.7rem; border-radius: 999px;
+    font-size: 0.72rem; margin-bottom: 1rem;
+  }
+  .level-1 { background: rgba(62,147,168,0.25); color: #9fd6e6; }
+  .level-2 { background: rgba(232,86,45,0.22); color: #f3a68d; }
+  .level-3 { background: rgba(242,239,230,0.15); color: var(--foam); }
+  .spot-card p.desc { color: rgba(242,239,230,0.78); font-size: 0.98rem; }
+  .data-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem 1.5rem;
+    align-content: start;
+  }
+  .data-grid div .mono { font-size: 0.68rem; color: rgba(242,239,230,0.5); display: block; margin-bottom: 0.25rem; }
+  .data-grid div strong { font-family: 'IBM Plex Mono', monospace; font-size: 1rem; }
+
+  /* ---------- SCHOOLS ---------- */
+  .schools {
+    max-width: 1180px; margin: 0 auto; padding: 6rem 1.5rem;
+  }
+  .schools .eyebrow.mono { color: var(--stone); }
+  .schools .eyebrow.mono::before { background: var(--stone); }
+  .schools h2 { font-size: clamp(1.7rem, 3.4vw, 2.3rem); max-width: 22ch; margin-bottom: 3rem; }
+  .school-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;
+  }
+  @media (max-width: 900px) { .school-grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 600px) { .school-grid { grid-template-columns: 1fr; } }
+  .school-card {
+    background: #fff; border: 1px solid rgba(74,64,56,0.12);
+    border-radius: 14px; padding: 1.6rem;
+  }
+  .school-card .mono { font-size: 0.68rem; color: var(--azure); display: block; margin-bottom: 0.6rem; }
+  .school-card h3 { font-size: 1.2rem; margin-bottom: 0.5rem; }
+  .school-card p { font-size: 0.92rem; color: #5a534c; margin-bottom: 1.2rem; }
+  .school-card .link {
+    font-size: 0.85rem; font-weight: 600; color: var(--sunset);
+    text-decoration: none; display: inline-flex; align-items: center; gap: 0.35rem;
+  }
+
+  /* ---------- QUOTE ---------- */
+  .quote-section {
+    background: var(--stone); color: var(--foam);
+    padding: 6rem 1.5rem;
+  }
+  .quote-inner { max-width: 760px; margin: 0 auto; text-align: center; }
+  .quote-inner p.q {
+    font-family: 'Fraunces', serif; font-style: italic;
+    font-size: clamp(1.4rem, 3vw, 2rem); line-height: 1.3;
+    margin-bottom: 1.6rem;
+  }
+  .quote-inner .attr.mono { font-size: 0.75rem; color: rgba(242,239,230,0.65); }
+
+  /* ---------- FOOTER CTA ---------- */
+  .final-cta {
+    background: var(--foam); padding: 6rem 1.5rem; text-align: center;
+  }
+  .final-cta h2 {
+    font-size: clamp(1.8rem, 4vw, 2.8rem); max-width: 16ch; margin: 0 auto 1.8rem;
+  }
+  footer {
+    background: var(--sea-deep); color: rgba(242,239,230,0.6);
+    padding: 2.5rem 1.5rem; text-align: center; font-size: 0.85rem;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav-inner">
+    <div class="logo">Surf<span>Riviera</span></div>
+    <nav>
+      <ul>
+        <li><a href="#spot">Gli spot</a></li>
+        <li><a href="#scuole">Le scuole</a></li>
+        <li><a href="#manifesto">Perché qui</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow mono">Guida al surf in Liguria</div>
+    <h1>Il mare che non sapevi <em>si potesse surfare</em>.</h1>
+    <p class="lede">Tra Cinque Terre e Riviera di Ponente, la Liguria nasconde onde vere e una manciata di scuole pronte a farti entrare in acqua per la prima volta. Non serve essere esperti. Serve solo iniziare.</p>
+    <div class="cta-row">
+      <a href="#spot" class="btn btn-primary">Scopri gli spot →</a>
+      <a href="#scuole" class="btn btn-ghost">Trova una scuola</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><span class="mono">Spot mappati</span><strong>6</strong></div>
+      <div class="stat"><span class="mono">Scuole attive</span><strong>5</strong></div>
+      <div class="stat"><span class="mono">Stagione migliore</span><strong>Ott–Mar</strong></div>
+    </div>
+  </div>
+</section>
+
+<section class="manifesto" id="manifesto">
+  <div class="eyebrow mono">Perché qui</div>
+  <h2>La Liguria non è la California. Ed è proprio per questo che vale la pena provarci.</h2>
+  <p>Chi cerca dati tecnici, previsioni e webcam sugli spot va già su Surfline. Qui invece parliamo a chi il surf non l'ha mai provato: chi guarda il mare ligure d'inverno, vede le onde infrangersi sugli scogli, e si chiede se davvero qualcuno ci vada a fare surf.</p>
+  <p>La risposta è sì. C'è una piccola comunità che cresce ogni anno, spot raggiungibili in treno da Genova o Milano, e scuole pensate apposta per chi parte da zero. Questa guida è il primo passo: non per diventare surfisti esperti domani, ma per scoprire che è possibile iniziare da qui.</p>
+</section>
+
+<section class="coast-section" id="spot">
+  <div class="coast-head">
+    <div class="eyebrow mono">La costa, spot per spot</div>
+    <h2>Segui la linea. Ogni punto è un posto dove il mare ligure si fa surfabile.</h2>
+  </div>
+  <div class="coast-wrap">
+    <div class="coast-svg-wrap">
+      <svg viewBox="0 0 1180 220" preserveAspectRatio="none" role="img" aria-label="Mappa stilizzata della costa ligure con gli spot di surf">
+        <path class="coast-path" d="M20,180 C120,40 220,220 340,90 C420,10 480,150 580,100 C680,55 740,190 860,80 C940,15 1000,140 1160,60" />
+        <g class="pin" data-spot="0" tabindex="0" role="button" aria-label="Spot Capo Mele, Andora">
+          <circle class="dot" cx="60" cy="150" r="9"></circle>
+          <text x="60" y="130" text-anchor="middle">Capo Mele</text>
+        </g>
+        <g class="pin" data-spot="1" tabindex="0" role="button" aria-label="Spot Loano">
+          <circle class="dot" cx="300" cy="110" r="9"></circle>
+          <text x="300" y="90" text-anchor="middle">Loano</text>
+        </g>
+        <g class="pin" data-spot="2" tabindex="0" role="button" aria-label="Spot Finale Ligure">
+          <circle class="dot" cx="520" cy="118" r="9"></circle>
+          <text x="520" y="98" text-anchor="middle">Finale Ligure</text>
+        </g>
+        <g class="pin" data-spot="3" tabindex="0" role="button" aria-label="Spot Varazze">
+          <circle class="dot" cx="700" cy="145" r="9"></circle>
+          <text x="700" y="165" text-anchor="middle">Varazze</text>
+        </g>
+        <g class="pin" data-spot="4" tabindex="0" role="button" aria-label="Spot Bogliasco">
+          <circle class="dot" cx="900" cy="100" r="9"></circle>
+          <text x="900" y="80" text-anchor="middle">Bogliasco</text>
+        </g>
+        <g class="pin" data-spot="5" tabindex="0" role="button" aria-label="Spot Levanto">
+          <circle class="dot" cx="1100" cy="80" r="9"></circle>
+          <text x="1100" y="60" text-anchor="middle">Levanto</text>
+        </g>
+      </svg>
+    </div>
+
+    <div class="spot-card" id="spotCard">
+      <!-- populated by JS -->
+    </div>
+  </div>
+</section>
+
+<section class="schools" id="scuole">
+  <div class="eyebrow mono">Da dove iniziare</div>
+  <h2>Le scuole pensate per chi parte da zero</h2>
+  <div class="school-grid">
+    <div class="school-card">
+      <span class="mono">Levanto</span>
+      <h3>Levanto Surf Point</h3>
+      <p>Corsi settimanali per principianti, attrezzatura inclusa. Spiaggia riparata, ideale per le prime cadute.</p>
+      <a class="link" href="#">Scopri i corsi →</a>
+    </div>
+    <div class="school-card">
+      <span class="mono">Varazze</span>
+      <h3>Onda su Onda</h3>
+      <p>Scuola storica della Riviera di Ponente, lezioni singole e pacchetti stagionali per adulti e ragazzi.</p>
+      <a class="link" href="#">Scopri i corsi →</a>
+    </div>
+    <div class="school-card">
+      <span class="mono">Finale Ligure</span>
+      <h3>Finale Surf Club</h3>
+      <p>Gruppo attivo tutto l'anno, uscite guidate agli spot vicini per chi ha già preso confidenza con la tavola.</p>
+      <a class="link" href="#">Scopri i corsi →</a>
+    </div>
+    <div class="school-card">
+      <span class="mono">Andora</span>
+      <h3>Capo Mele Surf School</h3>
+      <p>Corsi intensivi weekend, pensati per chi viene da fuori regione e ha solo due giorni per iniziare.</p>
+      <a class="link" href="#">Scopri i corsi →</a>
+    </div>
+    <div class="school-card">
+      <span class="mono">Loano</span>
+      <h3>Riviera Surf Lab</h3>
+      <p>Focus su bambini e famiglie, con lezioni introduttive pensate per far provare il surf in sicurezza.</p>
+      <a class="link" href="#">Scopri i corsi →</a>
+    </div>
+  </div>
+</section>
+
+<section class="quote-section">
+  <div class="quote-inner">
+    <p class="q">"Ogni inverno arrivano due o tre persone nuove che pensavano fosse impossibile fare surf qui. Dopo la prima onda presa in piedi, cambiano idea per sempre."</p>
+    <p class="attr mono">— Istruttore, scuola surf Riviera di Ponente</p>
+  </div>
+</section>
+
+<section class="final-cta">
+  <h2>La tua prima onda ligure ti aspetta.</h2>
+  <a href="#scuole" class="btn btn-primary">Trova la scuola più vicina</a>
+</section>
+
+<footer>
+  Surf Riviera — un progetto per raccontare il surf in Liguria. Bozza dimostrativa.
+</footer>
+
+<script>
+  const spots = [
+    {
+      name: "Capo Mele",
+      level: "Esperto",
+      levelClass: "level-3",
+      desc: "Il punto più esposto della costa, apprezzato dai surfisti più esperti nelle mareggiate invernali importanti.",
+      wave: "1.5–2.5 m",
+      wind: "Libeccio forte",
+      season: "Dic – Feb",
+      access: "Auto consigliata"
+    },
+    {
+      name: "Loano",
+      level: "Principiante",
+      levelClass: "level-1",
+      desc: "Spiaggia ampia e bassa, perfetta per famiglie e bambini che si affacciano al surf per la prima volta.",
+      wave: "0.4–0.9 m",
+      wind: "Libeccio",
+      season: "Ott – Apr",
+      access: "Treno da Genova (1h20)"
+    },
+    {
+      name: "Finale Ligure",
+      level: "Intermedio / Esperto",
+      levelClass: "level-2",
+      desc: "Fondale roccioso che regala onde più definite. Meglio arrivarci dopo qualche lezione, o affidarsi a un'uscita guidata.",
+      wave: "1–1.8 m",
+      wind: "Libeccio",
+      season: "Nov – Mar",
+      access: "Treno da Genova (1h15)"
+    },
+    {
+      name: "Varazze",
+      level: "Intermedio",
+      levelClass: "level-2",
+      desc: "Uno degli spot più conosciuti della Riviera di Ponente, con una comunità di surfisti locali attiva e una scuola storica.",
+      wave: "0.8–1.5 m",
+      wind: "Libeccio / Ponente",
+      season: "Ott – Apr",
+      access: "Treno da Genova (40 min)"
+    },
+    {
+      name: "Bogliasco",
+      level: "Principiante / Intermedio",
+      levelClass: "level-1",
+      desc: "Spot vicino a Genova, comodo per chi vive in città e vuole allenarsi nei weekend. Onda corta ma costante nei mesi invernali.",
+      wave: "0.5–1 m",
+      wind: "Scirocco",
+      season: "Nov – Mar",
+      access: "15 min da Genova centro"
+    },
+    {
+      name: "Levanto",
+      level: "Principiante",
+      levelClass: "level-1",
+      desc: "La spiaggia più accogliente per chi inizia: fondale sabbioso, onde morbide e diverse scuole attive tutto l'anno. Il punto di partenza naturale per il surf ligure.",
+      wave: "0.5–1.2 m",
+      wind: "Libeccio",
+      season: "Ott – Apr",
+      access: "Treno da Genova (1h)"
+    }
+  ];
+
+  const card = document.getElementById('spotCard');
+  const pins = document.querySelectorAll('.pin');
+
+  function renderSpot(i) {
+    const s = spots[i];
+    card.innerHTML = `
+      <div>
+        <span class="level-badge ${s.levelClass}">${s.level}</span>
+        <h3>${s.name}</h3>
+        <p class="desc">${s.desc}</p>
+      </div>
+      <div class="data-grid">
+        <div><span class="mono">Altezza onda</span><strong>${s.wave}</strong></div>
+        <div><span class="mono">Vento ideale</span><strong>${s.wind}</strong></div>
+        <div><span class="mono">Stagione</span><strong>${s.season}</strong></div>
+        <div><span class="mono">Come arrivare</span><strong>${s.access}</strong></div>
+      </div>
+    `;
+    pins.forEach(p => p.classList.remove('active'));
+    pins[i].classList.add('active');
+  }
+
+  pins.forEach((pin, i) => {
+    pin.addEventListener('click', () => renderSpot(i));
+    pin.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); renderSpot(i); }
+    });
+  });
+
+  renderSpot(0);
+</script>
+
+</body>
+</html>
