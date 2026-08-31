@@ -1,0 +1,25 @@
+{
+  "name": "primary",
+  "version": "1.0.0",
+  "description": "Sito dimostrativo che racconta la cultura del surf in Liguria a chi non ha mai preso una tavola in mano. Non è pensato per surfisti esperti che cercano previsioni, swell e webcam — quello esiste già altrove — ma per chi guarda il mare ligure e si chiede se davvero qualcuno ci vada a fare surf, e da dove iniziare.",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "dev": "npx http-server -p 3000",
+    "test": "echo \"No tests configured\" && exit 0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sarablb/surfriviera.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/sarablb/surfriviera/issues"
+  },
+  "homepage": "https://github.com/sarablb/surfriviera#readme",
+  "dependencies": {
+    "@vercel/speed-insights": "^2.0.0"
+  }
+}
